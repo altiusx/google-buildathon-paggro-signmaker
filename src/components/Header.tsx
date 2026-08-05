@@ -25,7 +25,7 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="header-actions">
         <div className="ai-badge">
           <Sparkles size={14} className="sparkle-icon" />
-          <span>Gemini 2.5 Backend API</span>
+          <span>Gemini Flash AI</span>
         </div>
 
         <div className="security-badge" title="API Key is securely managed on the backend server">
