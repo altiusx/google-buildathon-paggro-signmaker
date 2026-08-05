@@ -3,7 +3,7 @@ import type { ToneLevel, SignTheme, CatMascotId } from '../types/sign';
 import { PRESET_GRIEVANCES } from '../constants/presets';
 import { generateRandomGrievance } from '../services/gemini';
 import { DramaMeter } from './DramaMeter';
-import { Sparkles, Flame, Smile, Cat, Palette, RefreshCw, Dices, Edit3, Grid } from 'lucide-react';
+import { Sparkles, Flame, Smile, Cat, Palette, RefreshCw, Dices, Edit3, Grid, Utensils, Milk, Mail, Coffee, Users, Zap } from 'lucide-react';
 
 interface FormPanelProps {
   customPrompt: string;
@@ -56,6 +56,18 @@ export const FormPanel: React.FC<FormPanelProps> = ({
     { id: 'ink_saver', label: 'Ink-Saver B&W', color: '#64748b' },
   ];
 
+  const getPresetIcon = (id: string) => {
+    switch (id) {
+      case 'microwave': return <Utensils size={14} />;
+      case 'stolen_milk': return <Milk size={14} />;
+      case 'per_my_last_email': return <Mail size={14} />;
+      case 'panic_deadline': return <Flame size={14} />;
+      case 'sink_dishes': return <Coffee size={14} />;
+      case 'room_squatter': return <Users size={14} />;
+      default: return <Zap size={14} />;
+    }
+  };
+
   const handleAiSurpriseMe = async () => {
     setIsAiGeneratingPrompt(true);
     try {
@@ -91,7 +103,7 @@ export const FormPanel: React.FC<FormPanelProps> = ({
           onClick={() => setInputMode('custom')}
         >
           <Edit3 size={15} />
-          <span>Fully Custom Mode</span>
+          <span>Custom Grievance</span>
         </button>
       </div>
 
@@ -99,7 +111,7 @@ export const FormPanel: React.FC<FormPanelProps> = ({
       {inputMode === 'preset' && (
         <div className="form-section">
           <label className="section-label">
-            <Sparkles size={16} className="section-icon" />
+            <Sparkles size={15} className="section-icon" />
             <span>Common Office Drama Presets</span>
           </label>
           <div className="presets-grid">
@@ -112,7 +124,10 @@ export const FormPanel: React.FC<FormPanelProps> = ({
                   className={`preset-card ${isActive ? 'active' : ''}`}
                   onClick={() => onSelectPreset(preset.id)}
                 >
-                  <span className="preset-label">🐾 {preset.label}</span>
+                  <div className="preset-card-header">
+                    <span className="preset-card-icon">{getPresetIcon(preset.id)}</span>
+                    <span className="preset-label">{preset.label}</span>
+                  </div>
                   <span className="preset-category">{preset.category}</span>
                 </button>
               );
@@ -125,8 +140,8 @@ export const FormPanel: React.FC<FormPanelProps> = ({
       <div className="form-section">
         <div className="section-label-row">
           <label className="section-label" htmlFor="grievance-input">
-            <Flame size={16} className="section-icon" />
-            <span>{inputMode === 'custom' ? 'Describe Custom Grievance' : 'Active Grievance Prompt'}</span>
+            <Flame size={15} className="section-icon" />
+            <span>{inputMode === 'custom' ? 'Describe Office Drama' : 'Active Grievance Prompt'}</span>
           </label>
 
           <button
@@ -137,18 +152,18 @@ export const FormPanel: React.FC<FormPanelProps> = ({
             title="Use Gemini AI to craft a funny random office drama scenario"
           >
             {isAiGeneratingPrompt ? (
-              <RefreshCw size={13} className="spin-icon" />
+              <RefreshCw size={12} className="spin-icon" />
             ) : (
-              <Dices size={13} />
+              <Dices size={12} />
             )}
-            <span>{isAiGeneratingPrompt ? 'AI Cooking...' : 'Gemini Surprise Me 🎲'}</span>
+            <span>{isAiGeneratingPrompt ? 'AI Cooking...' : 'Surprise Me 🎲'}</span>
           </button>
         </div>
 
         <textarea
           id="grievance-input"
           className="prompt-textarea"
-          placeholder="e.g. Someone left an empty coffee pot on heating pad, or played loud mechanical keyboard typing on Zoom..."
+          placeholder="e.g. Someone left an empty coffee pot on heating pad, or typed aggressively on Zoom without muting..."
           value={customPrompt}
           onChange={(e) => setCustomPrompt(e.target.value)}
           rows={3}
@@ -158,7 +173,7 @@ export const FormPanel: React.FC<FormPanelProps> = ({
       {/* Sarcasm Tone Level */}
       <div className="form-section">
         <label className="section-label">
-          <Smile size={16} className="section-icon" />
+          <Smile size={15} className="section-icon" />
           <span>Cat Sarcasm Level</span>
         </label>
         <div className="tone-selector">
@@ -203,7 +218,7 @@ export const FormPanel: React.FC<FormPanelProps> = ({
       {/* Theme Selection */}
       <div className="form-section">
         <label className="section-label">
-          <Palette size={16} className="section-icon" />
+          <Palette size={15} className="section-icon" />
           <span>Sign Style & Color Theme</span>
         </label>
         <div className="themes-grid">
@@ -224,7 +239,7 @@ export const FormPanel: React.FC<FormPanelProps> = ({
       {/* Mascot Selection Override */}
       <div className="form-section">
         <label className="section-label">
-          <Cat size={16} className="section-icon" />
+          <Cat size={15} className="section-icon" />
           <span>Cat Mascot Character</span>
         </label>
         <div className="mascot-grid">
@@ -251,13 +266,13 @@ export const FormPanel: React.FC<FormPanelProps> = ({
       >
         {isGenerating ? (
           <>
-            <RefreshCw size={20} className="spin-icon" />
+            <RefreshCw size={19} className="spin-icon" />
             <span>Consulting Gemini Cat Overlords...</span>
           </>
         ) : (
           <>
-            <Sparkles size={20} />
-            <span>Generate Paagro Cat Sign 🐾</span>
+            <Sparkles size={19} />
+            <span>Generate Cat Sign 🐾</span>
           </>
         )}
       </button>

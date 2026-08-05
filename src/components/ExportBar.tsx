@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Printer, Edit3, Check, Share2, RefreshCw } from 'lucide-react';
+import { Download, Printer, Edit3, Check, Share2, RefreshCw, ZoomIn, ZoomOut, Maximize2 } from 'lucide-react';
 
 interface ExportBarProps {
   onDownloadPng: () => void;
@@ -9,6 +9,8 @@ interface ExportBarProps {
   onShare: () => void;
   onReset: () => void;
   isDownloading: boolean;
+  scale?: number;
+  onScaleChange?: (newScale: number) => void;
 }
 
 export const ExportBar: React.FC<ExportBarProps> = ({
@@ -18,7 +20,9 @@ export const ExportBar: React.FC<ExportBarProps> = ({
   onToggleEditable,
   onShare,
   onReset,
-  isDownloading
+  isDownloading,
+  scale = 1,
+  onScaleChange
 }) => {
   return (
     <div className="export-bar">
@@ -27,31 +31,66 @@ export const ExportBar: React.FC<ExportBarProps> = ({
           className="export-btn primary"
           onClick={onDownloadPng}
           disabled={isDownloading}
+          title="Export high-resolution PNG poster image"
         >
-          {isDownloading ? <RefreshCw size={18} className="spin-icon" /> : <Download size={18} />}
-          <span>{isDownloading ? 'Rendering PNG...' : 'Download PNG'}</span>
+          {isDownloading ? <RefreshCw size={17} className="spin-icon" /> : <Download size={17} />}
+          <span>{isDownloading ? 'Rendering...' : 'Download PNG'}</span>
         </button>
 
-        <button className="export-btn secondary" onClick={onPrint}>
-          <Printer size={18} />
+        <button className="export-btn secondary" onClick={onPrint} title="Print sign directly or save as PDF">
+          <Printer size={17} />
           <span>Print Sign</span>
         </button>
 
         <button
           className={`export-btn toggle ${isEditable ? 'active' : ''}`}
           onClick={onToggleEditable}
+          title="Click text elements on canvas to edit inline"
         >
-          {isEditable ? <Check size={18} /> : <Edit3 size={18} />}
+          {isEditable ? <Check size={17} /> : <Edit3 size={17} />}
           <span>{isEditable ? 'Done Editing' : 'Edit Text'}</span>
         </button>
 
-        <button className="export-btn icon-only" onClick={onShare} title="Copy Sign Text">
-          <Share2 size={18} />
-        </button>
+        <div className="export-divider"></div>
 
-        <button className="export-btn icon-only" onClick={onReset} title="New Sign">
-          <RefreshCw size={18} />
-        </button>
+        {onScaleChange && (
+          <div className="zoom-controls">
+            <button
+              className="export-btn icon-only"
+              onClick={() => onScaleChange(Math.max(0.65, scale - 0.1))}
+              disabled={scale <= 0.65}
+              title="Zoom out sign preview"
+            >
+              <ZoomOut size={16} />
+            </button>
+            <span className="scale-readout">{Math.round(scale * 100)}%</span>
+            <button
+              className="export-btn icon-only"
+              onClick={() => onScaleChange(Math.min(1.1, scale + 0.1))}
+              disabled={scale >= 1.1}
+              title="Zoom in sign preview"
+            >
+              <ZoomIn size={16} />
+            </button>
+            <button
+              className={`export-btn icon-only ${scale === 1 ? 'active' : ''}`}
+              onClick={() => onScaleChange(1)}
+              title="Reset to 100% scale"
+            >
+              <Maximize2 size={15} />
+            </button>
+          </div>
+        )}
+
+        <div className="export-right-group">
+          <button className="export-btn icon-only" onClick={onShare} title="Copy sign text to clipboard">
+            <Share2 size={17} />
+          </button>
+
+          <button className="export-btn icon-only" onClick={onReset} title="Reset sign to default template">
+            <RefreshCw size={17} />
+          </button>
+        </div>
       </div>
     </div>
   );
