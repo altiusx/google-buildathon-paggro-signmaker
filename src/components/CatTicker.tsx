@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Radio } from 'lucide-react';
 
 const CAT_QUOTES = [
   "🐾 PER MY LAST MEOW: The microwave cover is located 2 inches to your left.",
@@ -13,9 +13,9 @@ const CAT_QUOTES = [
 
 export const CatTicker: React.FC = () => {
   return (
-    <div className="cat-ticker-bar">
+    <div className="cat-ticker-bar" title="Live workplace cat grievances ticker">
       <div className="ticker-badge">
-        <Sparkles size={13} />
+        <Radio size={12} className="live-dot-pulse" />
         <span>CAT DISAPPROVAL FEED</span>
       </div>
       <div className="ticker-scroll-container">

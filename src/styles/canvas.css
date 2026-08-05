@@ -98,7 +98,7 @@
 /* Mandatory Rules Box */
 .rules-section {
   background: #f8fafc;
-  border: 3px stroke #cbd5e1;
+  border: 1px solid #cbd5e1;
   border-left: 6px solid #eab308;
   border-radius: 12px;
   padding: 1.2rem 1.5rem;
@@ -255,13 +255,20 @@
 /* Editable Inputs */
 .editable-input {
   width: 100%;
-  border: 2px stroke #38bdf8;
-  border-radius: 6px;
-  background: #f0f9ff;
+  border: 2px dashed #0ea5e9;
+  border-radius: 8px;
+  background: rgba(14, 165, 233, 0.08);
   font-family: inherit;
   color: inherit;
   padding: 0.4rem 0.6rem;
   outline: none;
+  transition: all 0.2s ease;
+}
+
+.editable-input:focus {
+  background: rgba(14, 165, 233, 0.15);
+  border-style: solid;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
 }
 
 .editable-title {

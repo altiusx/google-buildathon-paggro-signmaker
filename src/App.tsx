@@ -167,6 +167,8 @@ export const App: React.FC = () => {
     }
   };
 
+  const [scale, setScale] = useState<number>(1);
+
   return (
     <div className="app-container">
       <Header
@@ -203,6 +205,8 @@ export const App: React.FC = () => {
             onShare={handleShare}
             onReset={handleReset}
             isDownloading={isDownloading}
+            scale={scale}
+            onScaleChange={setScale}
           />
 
           <SignCanvas
@@ -211,6 +215,7 @@ export const App: React.FC = () => {
             selectedMascot={selectedMascot}
             editable={isEditable}
             onUpdateSignData={(updated) => setSignData(updated)}
+            scale={scale}
           />
         </section>
       </main>
