@@ -25,3 +25,20 @@ export const generateSignContent = async (
   const signData: SignData = await response.json();
   return signData;
 };
+
+export const generateRandomGrievance = async (): Promise<string> => {
+  const response = await fetch('/api/random-grievance', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to generate random grievance');
+  }
+
+  const data = await response.json();
+  return data.grievance || 'Someone left an empty coffee pot on the heating burner for 3 hours.';
+};

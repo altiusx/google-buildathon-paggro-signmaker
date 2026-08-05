@@ -23,8 +23,8 @@ const signResponseSchema = {
     },
     catTranslation: { type: Type.STRING, description: 'Honest cat translation of the grievance starting with Meow/Purr' },
     footerNote: { type: Type.STRING, description: 'Polite formal corporate sign-off phrase' },
-    recommendedCatMascot: { 
-      type: Type.STRING, 
+    recommendedCatMascot: {
+      type: Type.STRING,
       enum: ['panic_specialist', 'this_shits_fucked', 'microwave_police', 'per_my_last_email', 'not_my_department', 'fridge_guardian'],
       description: 'The cat mascot character that best fits this grievance'
     },
@@ -102,6 +102,30 @@ Respond strictly with valid JSON conforming to the requested JSON schema.`;
   } catch (error) {
     console.error('Server error generating sign:', error);
     return res.status(500).json({ error: error.message || 'Internal server error' });
+  }
+});
+
+app.post('/api/random-grievance', async (req, res) => {
+  try {
+    const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.status(500).json({ error: 'GEMINI_API_KEY environment variable is not configured.' });
+    }
+
+    const ai = new GoogleGenAI({ apiKey });
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.5-flash-lite',
+      contents: 'Generate 1 hilarious, highly specific, passive-aggressive office drama grievance scenario (max 25 words). Examples: someone leaving 1 potato chip in a bag, taking top half of muffin, loud mechanical keyboard typing on muted Zoom calls, heating fish in microwave. Respond with ONLY the raw grievance text string, no quotes or intro.',
+      config: {
+        temperature: 0.95,
+      }
+    });
+
+    const randomPrompt = (response.text || 'Someone left an empty coffee pot on the heating burner for 3 hours.').trim().replace(/^["']|["']$/g, '');
+    return res.json({ grievance: randomPrompt });
+  } catch (error) {
+    console.error('Error generating random grievance:', error);
+    return res.status(500).json({ error: 'Failed to generate random grievance.' });
   }
 });
 

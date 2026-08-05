@@ -191,6 +191,7 @@ export const App: React.FC = () => {
           isGenerating={isGenerating}
           onSelectPreset={handleSelectPreset}
           activePresetId={activePresetId}
+          onError={(msg) => setErrorMessage(msg)}
         />
 
         <section className="studio-container">

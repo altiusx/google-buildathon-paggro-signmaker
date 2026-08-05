@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { ToneLevel, SignTheme, CatMascotId } from '../types/sign';
 import { PRESET_GRIEVANCES } from '../constants/presets';
-import { Sparkles, Flame, Smile, Cat, Palette, RefreshCw } from 'lucide-react';
+import { generateRandomGrievance } from '../services/gemini';
+import { DramaMeter } from './DramaMeter';
+import { Sparkles, Flame, Smile, Cat, Palette, RefreshCw, Dices, Edit3, Grid } from 'lucide-react';
 
 interface FormPanelProps {
   customPrompt: string;
@@ -16,6 +18,7 @@ interface FormPanelProps {
   isGenerating: boolean;
   onSelectPreset: (presetId: string) => void;
   activePresetId: string | null;
+  onError: (msg: string) => void;
 }
 
 export const FormPanel: React.FC<FormPanelProps> = ({
@@ -30,15 +33,19 @@ export const FormPanel: React.FC<FormPanelProps> = ({
   onGenerate,
   isGenerating,
   onSelectPreset,
-  activePresetId
+  activePresetId,
+  onError
 }) => {
-  const mascotsList: { id: CatMascotId; label: string }[] = [
-    { id: 'panic_specialist', label: 'Panic Specialist' },
-    { id: 'this_shits_fucked', label: 'Meltdown Fluff' },
-    { id: 'microwave_police', label: 'Microwave Police' },
-    { id: 'per_my_last_email', label: 'Per My Last Email' },
-    { id: 'not_my_department', label: 'Not My Department' },
-    { id: 'fridge_guardian', label: 'Fridge Guardian' },
+  const [inputMode, setInputMode] = useState<'preset' | 'custom'>('preset');
+  const [isAiGeneratingPrompt, setIsAiGeneratingPrompt] = useState<boolean>(false);
+
+  const mascotsList: { id: CatMascotId; label: string; icon: string }[] = [
+    { id: 'panic_specialist', label: 'Panic Specialist', icon: '☕' },
+    { id: 'this_shits_fucked', label: 'Meltdown Fluff', icon: '🙀' },
+    { id: 'microwave_police', label: 'Microwave Police', icon: '🧼' },
+    { id: 'per_my_last_email', label: 'Per My Last Email', icon: '👓' },
+    { id: 'not_my_department', label: 'Not My Department', icon: '😴' },
+    { id: 'fridge_guardian', label: 'Fridge Guardian', icon: '👑' },
   ];
 
   const themesList: { id: SignTheme; label: string; color: string }[] = [
@@ -49,38 +56,95 @@ export const FormPanel: React.FC<FormPanelProps> = ({
     { id: 'ink_saver', label: 'Ink-Saver B&W', color: '#64748b' },
   ];
 
+  const handleAiSurpriseMe = async () => {
+    setIsAiGeneratingPrompt(true);
+    try {
+      const generatedPrompt = await generateRandomGrievance();
+      setCustomPrompt(generatedPrompt);
+      setInputMode('custom');
+    } catch (err: any) {
+      onError(err.message || 'Failed to generate surprise grievance with Gemini AI.');
+    } finally {
+      setIsAiGeneratingPrompt(false);
+    }
+  };
+
   return (
-    <aside className="form-panel">
-      {/* Quick Grievance Presets */}
-      <div className="form-section">
-        <label className="section-label">
-          <Sparkles size={16} className="section-icon" />
-          <span>Quick Office Drama Presets</span>
-        </label>
-        <div className="presets-grid">
-          {PRESET_GRIEVANCES.map((preset) => {
-            const isActive = activePresetId === preset.id;
-            return (
-              <button
-                key={preset.id}
-                type="button"
-                className={`preset-card ${isActive ? 'active' : ''}`}
-                onClick={() => onSelectPreset(preset.id)}
-              >
-                <span className="preset-label">{preset.label}</span>
-                <span className="preset-category">{preset.category}</span>
-              </button>
-            );
-          })}
-        </div>
+    <aside className="form-panel paagro-panel">
+      {/* Drama Intensity Gauge Widget */}
+      <DramaMeter tone={tone} />
+
+      {/* Mode Switcher: Presets vs Custom */}
+      <div className="mode-toggle-container">
+        <button
+          type="button"
+          className={`mode-toggle-btn ${inputMode === 'preset' ? 'active' : ''}`}
+          onClick={() => setInputMode('preset')}
+        >
+          <Grid size={15} />
+          <span>Quick Presets</span>
+        </button>
+
+        <button
+          type="button"
+          className={`mode-toggle-btn ${inputMode === 'custom' ? 'active' : ''}`}
+          onClick={() => setInputMode('custom')}
+        >
+          <Edit3 size={15} />
+          <span>Fully Custom Mode</span>
+        </button>
       </div>
 
-      {/* Custom Prompt Text Area */}
+      {/* Quick Grievance Presets (If Preset Mode) */}
+      {inputMode === 'preset' && (
+        <div className="form-section">
+          <label className="section-label">
+            <Sparkles size={16} className="section-icon" />
+            <span>Common Office Drama Presets</span>
+          </label>
+          <div className="presets-grid">
+            {PRESET_GRIEVANCES.map((preset) => {
+              const isActive = activePresetId === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  className={`preset-card ${isActive ? 'active' : ''}`}
+                  onClick={() => onSelectPreset(preset.id)}
+                >
+                  <span className="preset-label">🐾 {preset.label}</span>
+                  <span className="preset-category">{preset.category}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Custom Prompt Text Area + Gemini Surprise Me Button */}
       <div className="form-section">
-        <label className="section-label" htmlFor="grievance-input">
-          <Flame size={16} className="section-icon" />
-          <span>Describe Your Grievance</span>
-        </label>
+        <div className="section-label-row">
+          <label className="section-label" htmlFor="grievance-input">
+            <Flame size={16} className="section-icon" />
+            <span>{inputMode === 'custom' ? 'Describe Custom Grievance' : 'Active Grievance Prompt'}</span>
+          </label>
+
+          <button
+            type="button"
+            className="ai-surprise-btn"
+            onClick={handleAiSurpriseMe}
+            disabled={isAiGeneratingPrompt}
+            title="Use Gemini AI to craft a funny random office drama scenario"
+          >
+            {isAiGeneratingPrompt ? (
+              <RefreshCw size={13} className="spin-icon" />
+            ) : (
+              <Dices size={13} />
+            )}
+            <span>{isAiGeneratingPrompt ? 'AI Cooking...' : 'Gemini Surprise Me 🎲'}</span>
+          </button>
+        </div>
+
         <textarea
           id="grievance-input"
           className="prompt-textarea"
@@ -95,7 +159,7 @@ export const FormPanel: React.FC<FormPanelProps> = ({
       <div className="form-section">
         <label className="section-label">
           <Smile size={16} className="section-icon" />
-          <span>Sarcasm Tone Level</span>
+          <span>Cat Sarcasm Level</span>
         </label>
         <div className="tone-selector">
           <button
@@ -171,6 +235,7 @@ export const FormPanel: React.FC<FormPanelProps> = ({
               className={`mascot-chip ${selectedMascot === m.id ? 'active' : ''}`}
               onClick={() => setSelectedMascot(m.id)}
             >
+              <span className="mascot-emoji">{m.icon}</span>
               <span>{m.label}</span>
             </button>
           ))}
@@ -180,19 +245,19 @@ export const FormPanel: React.FC<FormPanelProps> = ({
       {/* Generate Action Button */}
       <button
         type="button"
-        className="generate-btn"
+        className="generate-btn paagro-gen-btn"
         onClick={onGenerate}
         disabled={isGenerating || !customPrompt.trim()}
       >
         {isGenerating ? (
           <>
             <RefreshCw size={20} className="spin-icon" />
-            <span>Consulting Gemini AI Cat Overlords...</span>
+            <span>Consulting Gemini Cat Overlords...</span>
           </>
         ) : (
           <>
             <Sparkles size={20} />
-            <span>Generate Passive-Aggressive Sign</span>
+            <span>Generate Paagro Cat Sign 🐾</span>
           </>
         )}
       </button>

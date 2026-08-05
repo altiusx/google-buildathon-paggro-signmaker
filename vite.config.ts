@@ -50,8 +50,8 @@ Respond strictly with valid JSON conforming to the requested JSON schema.`;
                   bulletPoints: { type: Type.ARRAY, items: { type: Type.STRING } },
                   catTranslation: { type: Type.STRING },
                   footerNote: { type: Type.STRING },
-                  recommendedCatMascot: { 
-                    type: Type.STRING, 
+                  recommendedCatMascot: {
+                    type: Type.STRING,
                     enum: ['panic_specialist', 'this_shits_fucked', 'microwave_police', 'per_my_last_email', 'not_my_department', 'fridge_guardian']
                   },
                   customCatQuote: { type: Type.STRING },
@@ -97,6 +97,34 @@ Respond strictly with valid JSON conforming to the requested JSON schema.`;
               return res.end(JSON.stringify({ error: err.message || 'Server error' }));
             }
           });
+        } else if (req.url === '/api/random-grievance' && req.method === 'POST') {
+          try {
+            const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+            if (!apiKey) {
+              res.statusCode = 500;
+              res.setHeader('Content-Type', 'application/json');
+              return res.end(JSON.stringify({ error: 'GEMINI_API_KEY environment variable is not configured.' }));
+            }
+
+            const ai = new GoogleGenAI({ apiKey });
+            const response = await ai.models.generateContent({
+              model: 'gemini-3.5-flash-lite',
+              contents: 'Generate 1 hilarious, highly specific, passive-aggressive office drama grievance scenario (max 25 words). Examples: someone leaving 1 potato chip in a bag, taking top half of muffin, loud mechanical keyboard typing on muted Zoom calls, heating fish in microwave. Respond with ONLY the raw grievance text string, no quotes or intro.',
+              config: {
+                temperature: 0.95,
+              }
+            });
+
+            const randomPrompt = (response.text || 'Someone left an empty coffee pot on the heating burner for 3 hours.').trim().replace(/^["']|["']$/g, '');
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json');
+            return res.end(JSON.stringify({ grievance: randomPrompt }));
+          } catch (err: any) {
+            console.error('Vite random grievance error:', err);
+            res.statusCode = 500;
+            res.setHeader('Content-Type', 'application/json');
+            return res.end(JSON.stringify({ error: 'Failed to generate random grievance' }));
+          }
         } else {
           next();
         }
