@@ -66,7 +66,7 @@ Grievance Description: "${grievancePrompt}"
 Respond strictly with valid JSON conforming to the requested JSON schema.`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: systemPrompt,
       config: {
         responseMimeType: 'application/json',

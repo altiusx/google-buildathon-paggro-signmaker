@@ -61,7 +61,7 @@ Respond strictly with valid JSON conforming to the requested JSON schema.`;
               };
 
               const response = await ai.models.generateContent({
-                model: 'gemini-2.5-flash',
+                model: 'gemini-1.5-flash',
                 contents: systemPrompt,
                 config: {
                   responseMimeType: 'application/json',

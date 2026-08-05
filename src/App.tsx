@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { toPng } from 'html-to-image';
 import confetti from 'canvas-confetti';
+import { useSnackbar } from 'notistack';
 import type { SignData, ToneLevel, SignTheme, CatMascotId } from './types/sign';
 import { PRESET_GRIEVANCES } from './constants/presets';
 import { generateSignContent } from './services/gemini';
@@ -8,6 +9,7 @@ import { Header } from './components/Header';
 import { FormPanel } from './components/FormPanel';
 import { SignCanvas } from './components/SignCanvas';
 import { ExportBar } from './components/ExportBar';
+import { CatErrorModal } from './components/CatErrorModal';
 
 import './styles/index.css';
 import './styles/canvas.css';
@@ -35,6 +37,7 @@ const INITIAL_SIGN: SignData = {
 };
 
 export const App: React.FC = () => {
+  const { enqueueSnackbar } = useSnackbar();
   const [signData, setSignData] = useState<SignData>(INITIAL_SIGN);
   const [customPrompt, setCustomPrompt] = useState<string>(PRESET_GRIEVANCES[0].prompt);
   const [tone, setTone] = useState<ToneLevel>('passive_aggressive');
@@ -45,6 +48,9 @@ export const App: React.FC = () => {
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [isDownloading, setIsDownloading] = useState<boolean>(false);
   const [isEditable, setIsEditable] = useState<boolean>(false);
+
+  // Cat Error Modal state
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // PWA Install Prompt
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -77,6 +83,8 @@ export const App: React.FC = () => {
     if (!customPrompt.trim()) return;
 
     setIsGenerating(true);
+    setErrorMessage(null);
+
     try {
       const newSign = await generateSignContent(customPrompt, tone, theme);
       setSignData(newSign);
@@ -89,8 +97,14 @@ export const App: React.FC = () => {
         origin: { y: 0.6 },
         colors: ['#ff6b81', '#facc15', '#38bdf8', '#a855f7']
       });
+
+      // Trigger Cat-Themed Notistack Toast!
+      enqueueSnackbar(`Your passive-aggressive poster "${newSign.title}" is ready!`, {
+        variant: 'catToast' as any,
+        autoHideDuration: 4500,
+      });
     } catch (err: any) {
-      alert(`Gemini API Error: ${err.message || 'Failed to generate sign. Please verify GEMINI_API_KEY environment variable on the server.'}`);
+      setErrorMessage(err.message || 'An unexpected error occurred while communicating with Gemini API.');
     } finally {
       setIsGenerating(false);
     }
@@ -116,9 +130,9 @@ export const App: React.FC = () => {
       link.download = `office-sign-${signData.catMascot}-${Date.now()}.png`;
       link.href = dataUrl;
       link.click();
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error downloading PNG:', err);
-      alert('Failed to generate PNG download. Please try print option instead.');
+      setErrorMessage('Failed to generate PNG download. Please try using the Print option instead.');
     } finally {
       setIsDownloading(false);
     }
@@ -139,6 +153,7 @@ export const App: React.FC = () => {
     setCustomPrompt(PRESET_GRIEVANCES[0].prompt);
     setActivePresetId('microwave');
     setIsEditable(false);
+    setErrorMessage(null);
   };
 
   const handleInstallPwa = () => {
@@ -198,6 +213,13 @@ export const App: React.FC = () => {
           />
         </section>
       </main>
+
+      <CatErrorModal
+        isOpen={!!errorMessage}
+        onClose={() => setErrorMessage(null)}
+        errorMessage={errorMessage || ''}
+        onRetry={handleGenerate}
+      />
     </div>
   );
 };

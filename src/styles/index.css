@@ -585,15 +585,218 @@ body {
   cursor: pointer;
 }
 
-.btn-save {
+/* Cat Error Modal */
+.cat-error-modal {
+  border: 2px solid #ef4444;
+  background: #1e1b2e;
+}
+
+.cat-error-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: rgba(239, 68, 68, 0.15);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.cat-error-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #fca5a5;
+  flex: 1;
+}
+
+.error-badge-icon {
+  color: #ef4444;
+  display: flex;
+}
+
+.cat-error-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+.error-cat-illustration {
+  margin: -0.5rem 0;
+}
+
+.error-message-box {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  width: 100%;
+}
+
+.missing-key-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.error-headline {
+  font-weight: 700;
+  color: #fbbf24;
+  font-size: 0.95rem;
+}
+
+.error-desc {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.code-snippet {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0.5rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #38bdf8;
+}
+
+.error-subnote {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.cat-error-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.error-action-btn {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  background: var(--accent-pink);
-  color: #ffffff;
-  border: none;
-  padding: 0.6rem 1.2rem;
+  padding: 0.5rem 1rem;
   border-radius: var(--radius-sm);
   font-weight: 600;
+  font-size: 0.85rem;
   cursor: pointer;
+  border: none;
 }
+
+.error-action-btn.primary {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.error-action-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+/* Cat-Themed Notistack Toast */
+.cat-toast-wrapper {
+  max-width: 440px !important;
+  width: 100% !important;
+}
+
+.cat-toast-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+  backdrop-filter: blur(12px);
+  border: 2px solid var(--accent-pink);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  box-shadow: 
+    0 10px 25px -5px rgba(255, 107, 129, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.cat-toast-icon {
+  background: linear-gradient(135deg, var(--accent-pink), #ec4899);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(255, 107, 129, 0.3);
+}
+
+.cat-icon-animated {
+  animation: catWiggle 2s infinite ease-in-out;
+}
+
+@keyframes catWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.cat-toast-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cat-toast-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cat-toast-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-pink);
+  letter-spacing: 0.5px;
+}
+
+.cat-approved-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(250, 204, 21, 0.2);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  color: #facc15;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+.cat-toast-message {
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  line-height: 1.3;
+}
+
+.cat-toast-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.cat-toast-close:hover {
+  color: #ffffff;
+}
+
+
