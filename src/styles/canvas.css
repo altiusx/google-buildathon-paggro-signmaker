@@ -1,0 +1,402 @@
+/* Sign Canvas Studio Base */
+.sign-canvas-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 0;
+  width: 100%;
+}
+
+.sign-paper {
+  width: 100%;
+  max-width: 680px;
+  min-height: 860px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 
+    0 20px 40px -15px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(0, 0, 0, 0.1);
+  padding: 2.2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-border;
+  color: #1e293b;
+}
+
+/* Header Hazard Stripes */
+.sign-header-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.hazard-stripes {
+  width: 100%;
+  height: 16px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #facc15,
+    #facc15 12px,
+    #1e293b 12px,
+    #1e293b 24px
+  );
+  border-radius: 4px;
+}
+
+.header-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  padding: 0.4rem 1.2rem;
+  background: #1e293b;
+  color: #facc15;
+  margin: 0.4rem 0;
+  border-radius: 4px;
+}
+
+/* Title Section */
+.sign-title-box {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.sign-title {
+  font-family: 'Fredoka', cursive, sans-serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.sign-subtitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #475569;
+  font-style: italic;
+}
+
+/* Body Content */
+.sign-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+/* Mandatory Rules Box */
+.rules-section {
+  background: #f8fafc;
+  border: 3px stroke #cbd5e1;
+  border-left: 6px solid #eab308;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.rules-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: #854d0e;
+  margin-bottom: 0.8rem;
+  border-bottom: 1.5px dashed #cbd5e1;
+  padding-bottom: 0.5rem;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #1e293b;
+}
+
+.bullet-paw {
+  font-size: 1.1rem;
+  line-height: 1;
+  margin-top: 0.15rem;
+}
+
+/* Cat Feature & Speech Bubble Box */
+.cat-feature-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .cat-feature-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.cat-sticker-display {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.speech-bubble {
+  position: relative;
+  background: #fef08a;
+  border: 3px solid #1e293b;
+  border-radius: 16px;
+  padding: 1.2rem 1.4rem;
+  flex: 1;
+  box-shadow: 4px 6px 0px #1e293b;
+}
+
+.speech-bubble-tail {
+  position: absolute;
+  left: -14px;
+  top: 40%;
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 14px solid #1e293b;
+}
+
+.cat-translation-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #713f12;
+  margin-bottom: 0.4rem;
+}
+
+.cat-translation-text {
+  font-family: 'Fredoka', cursive, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+/* Footer Stamp Section */
+.sign-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 2px solid #e2e8f0;
+}
+
+.stamp-watermark {
+  transform: rotate(-8deg);
+  opacity: 0.85;
+}
+
+.stamp-border {
+  border: 3px double #dc2626;
+  border-radius: 8px;
+  padding: 0.35rem 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #dc2626;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.footer-details {
+  text-align: right;
+}
+
+.footer-note {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.footer-timestamp {
+  font-size: 0.75rem;
+  font-family: 'Space Grotesk', monospace;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+/* Editable Inputs */
+.editable-input {
+  width: 100%;
+  border: 2px stroke #38bdf8;
+  border-radius: 6px;
+  background: #f0f9ff;
+  font-family: inherit;
+  color: inherit;
+  padding: 0.4rem 0.6rem;
+  outline: none;
+}
+
+.editable-title {
+  font-family: 'Fredoka', cursive, sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.editable-subtitle {
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.editable-bullet {
+  font-size: 1rem;
+}
+
+.editable-translation {
+  font-size: 1.05rem;
+  font-family: 'Fredoka', cursive, sans-serif;
+}
+
+/* Theme Variatons */
+
+/* Matcha Pastel */
+.theme-matcha_pastel .sign-paper {
+  background-color: #f0fdf4;
+}
+.theme-matcha_pastel .hazard-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    #86efac,
+    #86efac 12px,
+    #14532d 12px,
+    #14532d 24px
+  );
+}
+.theme-matcha_pastel .header-badge {
+  background: #14532d;
+  color: #86efac;
+}
+.theme-matcha_pastel .rules-section {
+  background: #ffffff;
+  border-left-color: #22c55e;
+}
+.theme-matcha_pastel .speech-bubble {
+  background: #dcfce7;
+  border-color: #14532d;
+  box-shadow: 4px 6px 0px #14532d;
+}
+
+/* Blush Meltdown */
+.theme-blush_meltdown .sign-paper {
+  background-color: #fff1f2;
+}
+.theme-blush_meltdown .hazard-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    #f472b6,
+    #f472b6 12px,
+    #881337 12px,
+    #881337 24px
+  );
+}
+.theme-blush_meltdown .header-badge {
+  background: #881337;
+  color: #fbcfe8;
+}
+.theme-blush_meltdown .rules-section {
+  background: #ffffff;
+  border-left-color: #ec4899;
+}
+.theme-blush_meltdown .speech-bubble {
+  background: #ffe4e6;
+  border-color: #881337;
+  box-shadow: 4px 6px 0px #881337;
+}
+
+/* Cyber Slate */
+.theme-cyber_slate .sign-paper {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+.theme-cyber_slate .sign-title {
+  color: #38bdf8;
+}
+.theme-cyber_slate .sign-subtitle {
+  color: #cbd5e1;
+}
+.theme-cyber_slate .rules-section {
+  background: #1e293b;
+  border-left-color: #38bdf8;
+  color: #f8fafc;
+}
+.theme-cyber_slate .rule-item {
+  color: #f8fafc;
+}
+.theme-cyber_slate .speech-bubble {
+  background: #38bdf8;
+  color: #0f172a;
+  border-color: #ffffff;
+  box-shadow: 4px 6px 0px #ffffff;
+}
+.theme-cyber_slate .cat-translation-text {
+  color: #0f172a;
+}
+
+/* Ink Saver Monochrome */
+.theme-ink_saver .sign-paper {
+  background-color: #ffffff;
+  color: #000000;
+  border: 4px solid #000000;
+}
+.theme-ink_saver .hazard-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffffff,
+    #ffffff 12px,
+    #000000 12px,
+    #000000 24px
+  );
+  border: 1px solid #000000;
+}
+.theme-ink_saver .header-badge {
+  background: #000000;
+  color: #ffffff;
+}
+.theme-ink_saver .rules-section {
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-left: 6px solid #000000;
+}
+.theme-ink_saver .speech-bubble {
+  background: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 4px 6px 0px #000000;
+}

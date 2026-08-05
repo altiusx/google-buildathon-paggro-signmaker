@@ -1,0 +1,58 @@
+import type { PresetGrievance } from '../types/sign';
+
+export const PRESET_GRIEVANCES: PresetGrievance[] = [
+  {
+    id: 'microwave',
+    label: 'Unwashed Microwave Bowl',
+    iconName: 'Sparkles',
+    category: 'Kitchen Drama',
+    prompt: 'Someone exploded tomato sauce or curry inside the office microwave and left it splattered everywhere without cleaning it up.',
+    recommendedTone: 'passive_aggressive',
+    recommendedMascot: 'microwave_police',
+  },
+  {
+    id: 'stolen_milk',
+    label: 'Stolen Oat/Almond Milk',
+    iconName: 'Milk',
+    category: 'Fridge Violations',
+    prompt: 'Someone drank my labeled oat milk from the communal fridge and left 2 drops in the container.',
+    recommendedTone: 'unhinged_chaos',
+    recommendedMascot: 'fridge_guardian',
+  },
+  {
+    id: 'per_my_last_email',
+    label: 'Unread Detailed Slack/Email',
+    iconName: 'Mail',
+    category: 'Communication',
+    prompt: 'Someone asked me a question that was directly answered in paragraph 1 of the email I sent 5 minutes ago.',
+    recommendedTone: 'polite',
+    recommendedMascot: 'per_my_last_email',
+  },
+  {
+    id: 'panic_deadline',
+    label: 'Asap Urgent Task',
+    iconName: 'Flame',
+    category: 'Workload Panic',
+    prompt: 'A task was marked as critical P0 emergency 10 minutes before 5 PM on a Friday.',
+    recommendedTone: 'unhinged_chaos',
+    recommendedMascot: 'panic_specialist',
+  },
+  {
+    id: 'sink_dishes',
+    label: 'Dishes Piled in Sink',
+    iconName: 'Coffee',
+    category: 'Kitchen Drama',
+    prompt: 'Coffee mugs and cutlery are piling up in the sink as if an invisible sink fairy is going to wash them.',
+    recommendedTone: 'passive_aggressive',
+    recommendedMascot: 'this_shits_fucked',
+  },
+  {
+    id: 'room_squatter',
+    label: 'Meeting Room Squatter',
+    iconName: 'Users',
+    category: 'Office Space',
+    prompt: 'A group is squatting in the booked conference room 15 minutes past their reservation time looking oblivious.',
+    recommendedTone: 'polite',
+    recommendedMascot: 'not_my_department',
+  },
+];

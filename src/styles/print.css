@@ -1,0 +1,39 @@
+@media print {
+  /* Hide all non-printable UI elements */
+  .app-header,
+  .form-panel,
+  .export-bar,
+  .modal-overlay,
+  .brand-logo-badge,
+  .header-actions {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .app-container,
+  .main-layout,
+  .studio-container,
+  .sign-canvas-container {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .sign-paper {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    padding: 1.5cm !important;
+    page-break-inside: avoid !important;
+  }
+}
